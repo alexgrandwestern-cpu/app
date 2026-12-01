@@ -14,6 +14,7 @@
     { href: "/", label: "Inicio", match: (p) => p === "/" },
     { href: "/#servicio", label: "Licencias de licor", match: () => false },
     { href: "/asesoria-layout", label: "Layout de tiendas", match: (p) => p.startsWith("/asesoria-layout") },
+    { href: "/basset", label: "Guía BASSET", match: (p) => p.startsWith("/basset") },
     { href: "/eventos", label: "Eventos", match: (p) => p.startsWith("/eventos") || p.startsWith("/evento/") },
     { href: "/expertos", label: "Expertos", match: (p) => /^\/(expertos|experto\/|experto-panel\/|reserva\/|unete)/.test(p) },
     { href: "/contacto", label: "Contacto", match: (p) => p.startsWith("/contacto") || p.startsWith("/qr") },
@@ -44,7 +45,7 @@
   .sn-cta:hover{filter:brightness(1.1)}
   .sn-burger{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--sn-line);background:transparent;color:var(--sn-ink);cursor:pointer;place-items:center}
   .sn-menu{display:none}
-  @media (max-width:980px){
+  @media (max-width:1120px){
     .sn-links,.sn-in>.sn-cta{display:none}
     .sn-burger{display:grid}
     .sn.open .sn-menu{display:block;border-top:1px solid var(--sn-line);padding:8px 16px 18px;max-height:calc(100vh - var(--sn-h));overflow:auto}
@@ -125,7 +126,7 @@
     burger.setAttribute("aria-label", o ? "Cerrar menú" : "Abrir menú");
   });
   header.querySelectorAll(".sn-menu a").forEach((a) => a.addEventListener("click", () => header.classList.remove("open")));
-  addEventListener("resize", () => { if (innerWidth > 980) header.classList.remove("open"); });
+  addEventListener("resize", () => { if (innerWidth > 1120) header.classList.remove("open"); });
 
   // Tema oscuro (solo en páginas que lo soportan)
   const dark = opt("dark") === "auto";
@@ -151,7 +152,7 @@
     footer.innerHTML = `
       <div class="snf-in">
         <div><div class="brand">🍷 Alex Solutions, Inc</div><p style="margin:8px 0 0">Licencias de licor, layout de tiendas, eventos y expertos para restaurantes y tiendas de Chicago.</p></div>
-        <div><b class="t">Servicios</b><a href="/#servicio">Licencias de licor</a><a href="/asesoria-layout">Layout de tiendas</a><a href="/eventos">Eventos</a><a href="/expertos">Expertos</a></div>
+        <div><b class="t">Servicios</b><a href="/#servicio">Licencias de licor</a><a href="/asesoria-layout">Layout de tiendas</a><a href="/basset">Guía BASSET</a><a href="/eventos">Eventos</a><a href="/expertos">Expertos</a></div>
         <div><b class="t">Para expertos</b><a href="/expertos">Buscar expertos</a><a href="/unete">Ofrece tus servicios</a><a href="/login">Mi panel</a></div>
         <div><b class="t">Empresa</b><a href="/contacto">Contacto</a><a href="/qr">Abrir en el teléfono</a><a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a></div>
         <div class="legal"><span>© ${y} Alex Solutions, Inc</span> · <span>Chicago</span> · <span>Alex Zavala</span></div>

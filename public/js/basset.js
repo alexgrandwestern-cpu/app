@@ -47,7 +47,7 @@
   const S = (id, kicker, title, intro, body) => `<section class="bs" id="${id}"><div class="container"><span class="kicker">${kicker}</span><h2>${title}</h2>${intro ? `<p class="intro">${intro}</p>` : ""}${body}</div></section>`;
 
   const html = `
-  <header class="bh"><div class="container">
+  <header class="page-hero bh"><div class="container">
     <span class="eyebrow">${L("Guía gratuita · Illinois y Chicago", "Free guide · Illinois & Chicago")}</span>
     <h1>${L("Tu certificado BASSET y cómo <em>servir alcohol con responsabilidad</em>", "Your BASSET certificate and how to <em>serve alcohol responsibly</em>")}</h1>
     <p class="lead">${L("BASSET (Beverage Alcohol Sellers and Servers Education and Training) es la capacitación oficial de la Comisión de Control de Licores de Illinois (ILCC) para quienes venden o sirven bebidas alcohólicas. Aquí tienes el paso a paso para obtenerlo y lo esencial para servir de forma segura y legal.", "BASSET (Beverage Alcohol Sellers and Servers Education and Training) is the Illinois Liquor Control Commission (ILCC) official training for people who sell or serve alcohol. Here is the step-by-step to get it and the essentials to serve safely and legally.")}</p>

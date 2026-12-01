@@ -26,6 +26,8 @@
     "Secciones de la guía": "Guide sections", "Alex Solutions, Inc — Inicio": "Alex Solutions, Inc — Home",
     "Licencias de licor, layout de tiendas, eventos y expertos para restaurantes y tiendas de Chicago.": "Liquor licenses, store layout, events and experts for Chicago restaurants and stores.",
     "Guía BASSET": "BASSET guide", "Guía BASSET — Certificado para servir alcohol en Illinois | Alex Solutions, Inc": "BASSET guide — Illinois alcohol server certificate | Alex Solutions, Inc",
+    "Hablemos de tu": "Let's talk about your", "negocio": "business", "Certificado y servicio responsable de alcohol": "Certificate and responsible alcohol service",
+    "Llama, escribe por WhatsApp o guarda mi contacto. También puedes escanear los códigos QR desde tu celular.": "Call, message on WhatsApp or save my contact. You can also scan the QR codes from your phone.",
     // ---------- Página principal ----------
     "Alex Solutions, Inc — Licencias de licor para restaurantes en Chicago | Alex Zavala": "Alex Solutions, Inc — Liquor licenses for Chicago restaurants | Alex Zavala",
     "Alex Solutions, Inc · Por Alex Zavala · Chicago": "Alex Solutions, Inc · By Alex Zavala · Chicago",

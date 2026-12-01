@@ -147,6 +147,8 @@ const requireAuth = (req, res, next) => {
 };
 
 app.get("/healthz", (req, res) => res.json({ ok: true }));
+// Para el menú del sitio: indica si hay sesión iniciada (sin datos personales).
+app.get("/session", (req, res) => { res.set("Cache-Control", "no-store"); res.json({ auth: !!readToken(req) }); });
 app.get("/api/public-stats", (req, res) => {
   if (!ds) return res.json({ ready: false, status });
   const s = ds.summary;

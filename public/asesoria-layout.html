@@ -62,16 +62,16 @@ section{padding:64px 0;border-top:1px solid var(--line)}
 .btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
 /* top bar */
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.top{position:sticky;top:var(--sn-h,64px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:52px}
 .brand{font-family:var(--f-display);font-weight:700;font-size:1.15rem;display:flex;align-items:center;gap:.45em;white-space:nowrap}
 .brand svg{color:var(--accent)}
-.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
 .nav a{color:var(--muted);text-decoration:none;font-size:.9rem;padding:.4em .7em;border-radius:8px;white-space:nowrap}
 .nav a:hover{color:var(--ink);background:var(--surface-2)}
 .theme-btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;width:36px;height:36px;cursor:pointer;flex:none;display:grid;place-items:center}
-@media (max-width:760px){.nav{display:none}.theme-btn{margin-left:auto}}
+@media (max-width:760px){.nav a{font-size:.85rem;padding:.4em .55em}}
 
 /* hero */
 .hero{padding:72px 0 56px;border-top:0}
@@ -243,19 +243,16 @@ section{padding:64px 0;border-top:1px solid var(--line)}
 .form-grid textarea{min-height:90px;resize:vertical}
 .summary{white-space:pre-wrap;background:var(--surface-2);border-radius:10px;padding:14px;font-size:.9rem;margin-top:16px;border:1px dashed var(--line)}
 @media (max-width:560px){.form-grid{grid-template-columns:1fr}}
-footer{padding:32px 0 48px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+.note{padding:32px 0 8px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
 @media print{.top,.theme-btn,#solicitar form{display:none}section{break-inside:avoid}}
 </style>
 </head>
 <body>
+  <script src="/site-nav.js" data-dark="auto"></script>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/" style="color:inherit;text-decoration:none">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8l-1 7a3 3 0 0 1-6 0Z"/><path d="M12 12v8"/><path d="M8 22h8"/></svg>
-      Alex Solutions, Inc
-    </a>
-    <nav class="nav" aria-label="Secciones">
+    <nav class="nav" aria-label="Secciones de la guía">
       <a href="#plano">Plano</a>
       <a href="#estante">Estantería</a>
       <a href="#principios">Principios</a>
@@ -263,8 +260,6 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:.85rem;border-top:1px so
       <a href="#diagnostico">Diagnóstico</a>
       <a href="#plan">Plan de acción</a>
       <a href="#solicitar">Solicitar asesoría</a>
-      <a href="/">Licencias de licor</a>
-      <a href="/contacto">Contacto</a>
     </nav>
     <button class="theme-btn" id="themeBtn" aria-label="Cambiar tema claro u oscuro">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
@@ -622,9 +617,9 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:.85rem;border-top:1px so
 </section>
 </main>
 
-<footer>
-  <div class="wrap"><b>Alex Solutions, Inc</b> · Alex Zavala · <a href="/">Licencias de licor</a> · <a href="/contacto">Contacto</a><br>Asesoría de layout y merchandising para Fine Wine &amp; Spirits. © 2026.<br>Guía orientativa de merchandising. Los porcentajes son referencias generales de la industria minorista; los resultados dependen de cada tienda. Verifica siempre la normativa local sobre venta y exhibición de bebidas alcohólicas.</div>
-</footer>
+<div class="note">
+  <div class="wrap">Asesoría de layout y merchandising para Fine Wine &amp; Spirits. © 2026.<br>Guía orientativa de merchandising. Los porcentajes son referencias generales de la industria minorista; los resultados dependen de cada tienda. Verifica siempre la normativa local sobre venta y exhibición de bebidas alcohólicas.</div>
+</div>
 
   <script src="/js/asesoria-layout.js"></script>
   <script src="/i18n.js"></script>

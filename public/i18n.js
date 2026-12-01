@@ -21,6 +21,10 @@
     "Experto": "Expert", "Desde": "From", "Fijo": "Fixed", "Cotizar": "Quote", "Cotización gratis": "Free quote", "Ver todos": "See all",
     "Alex Solutions, Inc": "Alex Solutions, Inc", "Datos:": "Data:", "Datos en vivo": "Live data", "Español, English": "Spanish, English",
 
+    "Layout de tiendas": "Store layout", "Mi panel": "My dashboard", "Mi panel →": "My dashboard →", "Sitio": "Site", "Abrir menú": "Open menu", "Cerrar menú": "Close menu", "Menú": "Menu", "Menú principal": "Main menu",
+    "Abrir en el teléfono": "Open on your phone", "Para expertos": "For experts", "Buscar expertos": "Find experts", "Ofrece tus servicios": "Offer your services", "Chicago": "Chicago",
+    "Secciones de la guía": "Guide sections", "Alex Solutions, Inc — Inicio": "Alex Solutions, Inc — Home",
+    "Licencias de licor, layout de tiendas, eventos y expertos para restaurantes y tiendas de Chicago.": "Liquor licenses, store layout, events and experts for Chicago restaurants and stores.",
     // ---------- Página principal ----------
     "Alex Solutions, Inc — Licencias de licor para restaurantes en Chicago | Alex Zavala": "Alex Solutions, Inc — Liquor licenses for Chicago restaurants | Alex Zavala",
     "Alex Solutions, Inc · Por Alex Zavala · Chicago": "Alex Solutions, Inc · By Alex Zavala · Chicago",

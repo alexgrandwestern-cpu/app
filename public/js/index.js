@@ -1,4 +1,4 @@
-    document.getElementById("yr").textContent = new Date().getFullYear();
+    const yr = document.getElementById("yr"); if (yr) yr.textContent = new Date().getFullYear();
     fetch("/api/public-stats").then((r) => r.json()).then((d) => {
       if (!d.ready) return;
       const f = (n) => n.toLocaleString("en-US");

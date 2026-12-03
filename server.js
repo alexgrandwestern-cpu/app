@@ -6,10 +6,11 @@ import { fileURLToPath } from "node:url";
 import { loadFromCity, loadFromCache } from "./lib/data.js";
 import { filterProspects, stats, facets, toCSV } from "./lib/query.js";
 import { ask, aiEnabled } from "./lib/assistant.js";
+import { askAle, aleEnabled } from "./lib/ale.js";
 import { marketplaceRouter } from "./lib/marketplace.js";
 import { distributorsRouter } from "./lib/distributors.js";
 import { tradeRouter, syncTrade } from "./lib/trade.js";
-import { exportAll } from "./lib/db.js";
+import { exportAll, list as dbList, put as dbPut } from "./lib/db.js";
 import { eventsRouter } from "./lib/events.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -133,6 +134,8 @@ app.use("/api", limiter("api", 600, 10 * 60e3));
 // Validación básica de parámetros: ningún valor de query mayor a 200 caracteres
 app.use("/api", (req, res, next) => { for (const v of Object.values(req.query)) { if ((Array.isArray(v) ? v.join(",") : String(v)).length > 200) return res.status(400).json({ error: "Parámetro demasiado largo" }); } next(); });
 app.use("/api/assistant", limiter("assistant", 30, 10 * 60e3));
+app.use("/api/ale/pregunta", limiter("ale", 25, 10 * 60e3));
+app.use("/api/ale/interesado", limiter("ale-lead", 5, 3600e3));
 app.use("/api/dist/research", limiter("research", 20, 3600e3));
 app.use("/api/trade/catalog/search", limiter("catalog", 60, 10 * 60e3));
 app.use("/api/mk/bookings", limiter("bookings", 10, 3600e3));
@@ -220,7 +223,7 @@ app.get("/app", requireAuth, (req, res) => res.sendFile(path.join(__dirname, "vi
 const api = express.Router();
 api.use(requireAuth);
 api.use((req, res, next) => {
-  if (req.path === "/status") return next();
+  if (req.path === "/status" || req.path.startsWith("/leads")) return next();
   if (!ds) return res.status(503).json({ error: "Los datos se están cargando", status });
   next();
 });
@@ -257,6 +260,16 @@ api.post("/assistant", async (req, res) => {
     res.status(500).json({ answer: "Ocurrió un error con el asistente." });
   }
 });
+api.get("/leads", async (req, res) => res.json((await dbList("leads")).sort((a, b) => b.createdAt.localeCompare(a.createdAt))));
+api.put("/leads/:id", async (req, res) => {
+  const l = (await dbList("leads")).find((x) => x.id === req.params.id);
+  if (!l) return res.status(404).json({ error: "No encontrado" });
+  const st = ["nuevo", "contactado", "cliente", "descartado"];
+  if (st.includes(req.body?.status)) l.status = req.body.status;
+  await dbPut("leads", l);
+  res.json(l);
+});
+
 api.get("/backup", async (req, res, next) => {
   try {
     const data = await exportAll();
@@ -274,6 +287,25 @@ app.use("/api/dist", distributorsRouter(requireAuth));
 app.use("/api/trade", tradeRouter(requireAuth, () => ds));
 setTimeout(syncTrade, 15000);
 setInterval(syncTrade, 24 * 3600 * 1000);
+// ---------- Ale: asistente virtual público ----------
+app.get("/api/ale/estado", (req, res) => res.json({ ai: aleEnabled() }));
+app.post("/api/ale/pregunta", async (req, res) => {
+  try {
+    const b = req.body || {};
+    res.json(await askAle(b.messages, b.lang === "en" ? "en" : "es", typeof b.page === "string" ? b.page : "/"));
+  } catch (e) {
+    console.error("Ale:", e);
+    res.status(500).json({ respuesta: "Se me cayó la copa 🍷 — intenta de nuevo en un momento.", enlaces: [{ texto: "Contacto", url: "/contacto" }], sugerencias: [] });
+  }
+});
+// Formulario directo "Que Alex me contacte" (funciona aunque no haya IA)
+app.post("/api/ale/interesado", async (req, res) => {
+  const b = req.body || {}, s = (v, n) => String(v ?? "").trim().slice(0, n);
+  const contacto = s(b.contacto, 120);
+  if (!s(b.nombre, 80) || !(/@/.test(contacto) || contacto.replace(/\D/g, "").length >= 7)) return res.status(400).json({ error: "Escribe tu nombre y un teléfono o correo válido." });
+  await dbPut("leads", { id: crypto.randomUUID(), createdAt: new Date().toISOString(), status: "nuevo", source: "Formulario de Ale", nombre: s(b.nombre, 80), contacto, servicio: s(b.servicio, 30) || "otro", negocio: s(b.negocio, 120), detalle: s(b.detalle, 600), pagina: s(b.page, 80), idioma: b.lang === "en" ? "en" : "es" });
+  res.json({ ok: true });
+});
 app.use("/api", api);
 
 // Páginas del marketplace con parámetros en la URL

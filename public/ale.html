@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pregúntale a Ale — Asistente virtual | Alex Solutions, Inc</title>
+  <meta name="description" content="Ale, la asistente virtual de Alex Solutions: resuelve tus dudas sobre licencias de licor en Chicago, certificado BASSET, layout de tiendas, bar para eventos y expertos, al instante." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Alex Solutions, Inc" />
+  <meta property="og:title" content="Pregúntale a Ale — Alex Solutions" />
+  <meta property="og:description" content="Licencias de licor, BASSET, layout, eventos y expertos: pregúntale a Ale y recibe respuesta al instante." />
+  <meta property="og:url" content="https://licenciapro-chicago.onrender.com/ale" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&h=630&q=70" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#7a1f2b" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .ale-page { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; padding: 36px 0 40px; align-items: start; }
+    @media (max-width: 900px) { .ale-page { grid-template-columns: 1fr; } }
+    .side { display: grid; gap: 14px; }
+    .side .feature h3 { font-size: 18px; }
+    .side ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); }
+    .side li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <script src="/site-nav.js"></script>
+  <header class="page-hero"><div class="container">
+    <span class="eyebrow">Asistente virtual · 24/7</span>
+    <h1>Pregúntale a <em>Ale</em></h1>
+    <p>Ale conoce todos nuestros servicios y te dice, sin rodeos, qué necesitas y cuál es tu siguiente paso. Si quieres, te conecta con Alex en un minuto.</p>
+  </div></header>
+  <main class="container ale-page">
+    <div id="ale-root"></div>
+    <aside class="side">
+      <div class="feature"><div class="ico">🍷</div><h3>Con qué te ayuda Ale</h3>
+        <ul><li>Licencias de licor en Chicago: tipos, pasos y documentos</li><li>Certificado BASSET y servicio responsable de alcohol</li><li>Layout y acomodo de tiendas de vinos y licores</li><li>Bar para tu evento: paquetes y productos</li><li>Encontrar y reservar un experto</li></ul></div>
+      <div class="feature"><div class="ico">📞</div><h3>¿Prefieres hablar con una persona?</h3><p>Toca <b>“Quiero que Alex me contacte”</b> en el chat o visita la <a href="/contacto">tarjeta de contacto</a>.</p></div>
+      <p class="muted small">Ale da orientación general, no asesoría legal. Confirma requisitos vigentes con BACP (Chicago) o la ILCC (Illinois).</p>
+    </aside>
+  </main>
+  <script src="/i18n.js"></script>
+</body>
+</html>

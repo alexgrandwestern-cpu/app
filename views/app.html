@@ -53,6 +53,7 @@
         <button class="tab" data-tab="list">Prospectos <span class="count" id="count-list"></span></button>
         <button class="tab" data-tab="map">Mapa</button>
         <button class="tab" data-tab="pipeline">Pipeline <span class="count" id="count-pipe"></span></button>
+        <button class="tab" data-tab="leads">Clientes de Ale <span class="count" id="count-leads"></span></button>
         <button class="tab" data-tab="market">Marketplace <span class="count" id="count-mk"></span></button>
         <button class="tab" data-tab="events">Eventos <span class="count" id="count-ev"></span></button>
         <button class="tab" data-tab="catalog">Productos</button>
@@ -138,6 +139,13 @@
         <div class="card"><div class="list-head" style="margin:0 0 10px"><h3 style="margin:0">Paquetes</h3><button class="btn btn-ghost btn-sm" id="pk-add" type="button">+ Agregar paquete</button></div>
           <p class="muted small" style="margin:-4px 0 12px">Lo que ven los clientes en /eventos. Deja el precio vacío para mostrar "Precio según tu evento". Para ofrecer productos específicos, márcalos con 🎉 en la pestaña Productos.</p>
           <form id="pk-form"><div id="pk-list"></div><button class="btn btn-primary btn-sm" type="submit">Guardar paquetes</button> <span id="pk-msg" class="muted small"></span></form></div>
+      </section>
+
+      <section class="tabpane" id="tab-leads">
+        <div class="list-head"><span class="muted">Personas que dejaron sus datos con Ale, la asistente virtual del sitio, para que las contactes.</span>
+          <span><a class="btn btn-ghost btn-sm" href="/ale" target="_blank" rel="noopener">Probar a Ale ↗</a></span></div>
+        <div class="kpis" id="ld-kpis"></div>
+        <div class="table-wrap card flush"><table class="tbl" id="ld-tbl"><thead><tr><th>Fecha</th><th>Cliente</th><th>Servicio</th><th class="hide-sm">Detalle</th><th>Estado</th></tr></thead><tbody></tbody></table></div>
       </section>
 
       <section class="tabpane" id="tab-market">

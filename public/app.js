@@ -465,6 +465,22 @@ function openCatEdit(p) {
 const EV_ST = { new: "🆕 Nueva", proposal: "📨 Propuesta enviada", accepted: "✅ Aceptada", declined: "✖ Rechazada", completed: "🎉 Completada", cancelled: "Cancelada" };
 const EV_CAT = { liquors: "Licores", wines: "Vinos", beers: "Cervezas", mixers: "Mixers y suministros de bar" };
 let evData = null, pkBound = false;
+const LD_SVC = { licencia_licor: "Licencia de licor", basset: "BASSET", layout: "Layout", eventos: "Eventos", expertos: "Expertos", otro: "Otro" };
+async function loadLeads() {
+  const r = await api("/api/leads"), n = (st) => r.filter((x) => x.status === st).length;
+  $("#count-leads").textContent = n("nuevo") || "";
+  $("#ld-kpis").innerHTML = `<div class="kpi hl"><div class="v">${n("nuevo")}</div><div class="l">nuevos por contactar</div></div>
+    <div class="kpi"><div class="v">${n("contactado")}</div><div class="l">contactados</div></div>
+    <div class="kpi"><div class="v">${n("cliente")}</div><div class="l">clientes cerrados</div></div>
+    <div class="kpi"><div class="v">${r.length}</div><div class="l">en total</div></div>`;
+  const link = (c) => (/@/.test(c) ? `<a href="mailto:${esc(c)}">${esc(c)}</a>` : `<a href="tel:${esc(c.replace(/[^\d+]/g, ""))}">${esc(c)}</a>`);
+  $("#ld-tbl tbody").innerHTML = r.length ? r.map((l) => `<tr><td>${esc(l.createdAt.slice(0, 10))}<br><span class="muted small">${esc(l.source)}</span></td>
+    <td class="biz">${esc(l.nombre)}<small>${link(l.contacto)}${l.negocio ? " · " + esc(l.negocio) : ""}</small></td>
+    <td>${esc(LD_SVC[l.servicio] || l.servicio)}</td><td class="hide-sm">${esc(l.detalle || "—")}</td>
+    <td><select data-ld="${esc(l.id)}">${["nuevo", "contactado", "cliente", "descartado"].map((s) => `<option ${s === l.status ? "selected" : ""}>${s}</option>`).join("")}</select></td></tr>`).join("")
+    : `<tr><td colspan="5" class="muted">Todavía no hay contactos. Cuando alguien le deje sus datos a Ale, aparecerá aquí.</td></tr>`;
+  $$("#ld-tbl select").forEach((s) => s.addEventListener("change", async () => { await api(`/api/leads/${s.dataset.ld}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status: s.value }) }); loadLeads(); }));
+}
 async function loadEvents() {
   evData = await api("/api/ev/admin");
   const r = evData.requests, n = (st) => r.filter((x) => x.status === st).length;
@@ -645,6 +661,7 @@ $("#drawer-bg").addEventListener("click", closeDrawer);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
 
 // ---------- Tabs ----------
+loadLeads().catch(() => {});
 $$(".tab").forEach((t) => t.addEventListener("click", () => {
   state.tab = t.dataset.tab;
   $$(".tab").forEach((x) => x.classList.toggle("active", x === t));
@@ -652,7 +669,7 @@ $$(".tab").forEach((t) => t.addEventListener("click", () => {
   refreshTab();
 }));
 function refreshTab() {
-  const run = { overview: loadOverview, list: loadList, map: loadMap, pipeline: async () => renderPipeline(), market: loadMarket, dist: async () => { await loadDist(); await loadNetwork(); }, radar: loadRadar, catalog: loadCatalog, events: loadEvents }[state.tab];
+  const run = { overview: loadOverview, list: loadList, map: loadMap, pipeline: async () => renderPipeline(), market: loadMarket, leads: loadLeads, dist: async () => { await loadDist(); await loadNetwork(); }, radar: loadRadar, catalog: loadCatalog, events: loadEvents }[state.tab];
   run().then(hideError).catch((e) => { if (e.message === "loading") { $("#loading").classList.add("show"); waitForData().then(() => refreshTab()); return; } console.error(e); showError(); });
 }
 // Mensaje de error visible con opción de reintentar

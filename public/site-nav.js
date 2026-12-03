@@ -20,6 +20,7 @@
     { href: "/contacto", label: "Contacto", match: (p) => p.startsWith("/contacto") || p.startsWith("/qr") },
   ];
   const MORE = [
+    { href: "/ale", label: "Pregúntale a Ale" },
     { href: "/unete", label: "Ofrece tus servicios" },
     { href: "/qr", label: "Abrir en el teléfono" },
     { href: "/privacidad", label: "Privacidad" },
@@ -154,13 +155,16 @@
         <div><div class="brand">🍷 Alex Solutions, Inc</div><p style="margin:8px 0 0">Licencias de licor, layout de tiendas, eventos y expertos para restaurantes y tiendas de Chicago.</p></div>
         <div><b class="t">Servicios</b><a href="/#servicio">Licencias de licor</a><a href="/asesoria-layout">Layout de tiendas</a><a href="/basset">Guía BASSET</a><a href="/eventos">Eventos</a><a href="/expertos">Expertos</a></div>
         <div><b class="t">Para expertos</b><a href="/expertos">Buscar expertos</a><a href="/unete">Ofrece tus servicios</a><a href="/login">Mi panel</a></div>
-        <div><b class="t">Empresa</b><a href="/contacto">Contacto</a><a href="/qr">Abrir en el teléfono</a><a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a></div>
+        <div><b class="t">Empresa</b><a href="/ale">Pregúntale a Ale</a><a href="/contacto">Contacto</a><a href="/qr">Abrir en el teléfono</a><a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a></div>
         <div class="legal"><span>© ${y} Alex Solutions, Inc</span> · <span>Chicago</span> · <span>Alex Zavala</span></div>
       </div>`;
     document.body.appendChild(footer);
     applyTheme();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addFooter); else addFooter();
+
+  // Ale, la asistente virtual, flotando en todas las páginas públicas (en /ale va dentro de la página)
+  if (opt("ale") !== "off") { const a = document.createElement("script"); a.src = "/ale-widget.js"; a.defer = true; document.body.appendChild(a); }
 
   applyTheme();
   if (dark) {

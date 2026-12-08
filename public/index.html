@@ -4,13 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Alex Solutions, Inc — Licencias de licor para restaurantes en Chicago | Alex Zavala</title>
-  <meta name="description" content="Alex Zavala ayuda a restaurantes de Chicago a obtener su licencia de licor. Plataforma con IA que analiza más de 50,000 negocios para encontrar a quién le falta." />
+  <meta name="description" content="Abre tu barra en Chicago sin dolores de cabeza: licencia de licor, certificado BASSET, layout de tiendas, bar para eventos y expertos. Diagnóstico gratis con Alex Zavala." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Alex Solutions, Inc" />
-  <meta property="og:title" content="Alex Solutions, Inc — Licencias de licor en Chicago" />
-  <meta property="og:description" content="Alex Zavala ayuda a restaurantes de Chicago a obtener su licencia de licor y diseñar su layout. Plataforma con IA y marketplace de expertos." />
+  <meta property="og:title" content="Alex Solutions, Inc — Abre tu barra en Chicago" />
+  <meta property="og:description" content="Licencia de licor, BASSET, layout, eventos y expertos para restaurantes y tiendas de Chicago. Diagnóstico gratis." />
   <meta property="og:url" content="https://licenciapro-chicago.onrender.com/" />
-  <meta property="og:image" content="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&h=630&q=70" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=1200&h=630&q=70" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#7a1f2b" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -18,36 +18,60 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
-<body>
+<body class="home">
   <script src="/site-nav.js"></script>
 
-  <section class="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="container">
-      <div>
-        <span class="eyebrow">Alex Solutions, Inc · Por Alex Zavala · Chicago</span>
-        <h1>Tu restaurante merece <em>servir una copa.</em></h1>
-        <p class="lead">Ayudo a restaurantes de Chicago a obtener su licencia de licor sin vueltas: expediente, zonificación, inspecciones y BASSET. Y con inteligencia artificial encuentro a los negocios que más la necesitan.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="/login">Abrir la plataforma →</a>
-          <a class="btn btn-ghost" href="/expertos">Reservar un experto</a>
-        </div>
+  <!-- ===== Portada ===== -->
+  <section class="hx">
+    <div class="hx-bg" aria-hidden="true"></div>
+    <div class="container hx-in">
+      <span class="hx-eyebrow">🍸 Chicago · Restaurantes, bares y tiendas de licor</span>
+      <h1>Abre tu barra en Chicago <em>sin dolores de cabeza.</em></h1>
+      <p class="hx-lead" data-lang="es">Sacamos tu <b>licencia de licor</b>, certificamos a tu equipo en <b>BASSET</b>, acomodamos tu tienda para vender más y montamos el <b>bar de tu evento</b>. Tú atiendes tu negocio; nosotros hacemos el trámite.</p>
+      <p class="hx-lead" data-lang="en" hidden>We get your <b>liquor license</b>, certify your team in <b>BASSET</b>, lay out your store to sell more and set up the <b>bar for your event</b>. You run your business; we handle the paperwork.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="/contacto">Quiero mi diagnóstico gratis →</a>
+        <a class="btn btn-ghost" href="/ale" data-ale-open>💬 Pregúntale a Ale</a>
       </div>
-      <aside class="hero-card" aria-label="Datos en vivo">
-        <div class="stat"><div class="num" id="s-lic">52,000+</div><div class="lbl">licencias de negocio analizadas en Chicago</div></div>
-        <div class="stat"><div class="num" id="s-food">11,000+</div><div class="lbl">establecimientos de comida evaluados</div></div>
-        <div class="stat"><div class="num" id="s-pros">—</div><div class="lbl">negocios de comida <b>sin</b> licencia de licor</div></div>
-        <div class="stat"><div class="num" id="s-a">—</div><div class="lbl">prospectos de prioridad alta (nivel A)</div></div>
-      </aside>
+      <ul class="hx-trust">
+        <li>✓ Diagnóstico sin costo</li>
+        <li>✓ Español e inglés</li>
+        <li>✓ De la solicitud a la aprobación</li>
+      </ul>
     </div>
   </section>
 
+  <!-- ===== ¿Qué necesitas? ===== -->
+  <section class="svc-wrap" aria-labelledby="svc-t">
+    <div class="container">
+      <h2 id="svc-t" class="sr-only">¿Qué necesitas hoy?</h2>
+      <div class="svc">
+        <a class="svc-card" href="#servicio"><span class="svc-ico">📜</span><b>Licencia de licor</b><span>Tipo correcto, expediente e inspecciones.</span><i>Ver cómo →</i></a>
+        <a class="svc-card" href="/basset"><span class="svc-ico">🎓</span><b>Certificado BASSET</b><span>Obligatorio para servir alcohol en Illinois.</span><i>Guía gratis →</i></a>
+        <a class="svc-card" href="/asesoria-layout"><span class="svc-ico">🍷</span><b>Layout de tiendas</b><span>Acomoda tus botellas para vender más.</span><i>Ver la guía →</i></a>
+        <a class="svc-card" href="/eventos"><span class="svc-ico">🎉</span><b>Bar para eventos</b><span>Bodas, fiestas y corporativos con todo incluido.</span><i>Cotizar →</i></a>
+        <a class="svc-card" href="/expertos"><span class="svc-ico">🤝</span><b>Expertos</b><span>Abogados, contadores, bartenders y más.</span><i>Reservar →</i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Números ===== -->
+  <section class="nums" aria-label="Datos en vivo">
+    <div class="container nums-in">
+      <div><b id="s-lic">52,000+</b><span>licencias de negocio analizadas en Chicago</span></div>
+      <div><b id="s-food">11,000+</b><span>restaurantes y comercios de comida evaluados</span></div>
+      <div><b id="s-pros">—</b><span>negocios de comida que aún no venden alcohol</span></div>
+      <div><b>24 h</b><span>datos oficiales de la ciudad, actualizados a diario</span></div>
+    </div>
+  </section>
+
+  <!-- ===== Licencia de licor ===== -->
   <section class="block" id="servicio">
     <div class="container split">
-      <div class="photo"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=70" alt="Comedor de restaurante con clientes" loading="lazy" /></div>
+      <div class="photo"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=70" alt="Barra de restaurante con clientes" loading="lazy" /></div>
       <div>
         <div class="section-head" style="margin-bottom:24px">
-          <span class="kicker">El servicio</span>
+          <span class="kicker">Licencia de licor</span>
           <h2>Una licencia de licor sube tu ticket promedio y atrae más clientes.</h2>
           <p>Pero el trámite en Chicago asusta: zonificación, moratorias por distrito, seguros, huellas, capacitación y revisiones. Alex lo resuelve de principio a fin.</p>
         </div>
@@ -56,53 +80,44 @@
           <li><div><h3>Expediente completo</h3><p>Preparamos documentos, seguro de responsabilidad, antecedentes y la capacitación BASSET de tu equipo.</p></div></li>
           <li><div><h3>Seguimiento hasta la aprobación</h3><p>Coordinamos inspecciones y respondemos a la ciudad para que abras la barra lo antes posible.</p></div></li>
         </ol>
+        <div class="hero-actions" style="margin-top:24px">
+          <a class="btn btn-primary" href="/contacto">Empezar mi licencia →</a>
+          <a class="btn btn-ghost" href="/ale" data-ale-ask="¿Qué licencia de licor necesito para mi restaurante?">¿Cuál licencia necesito?</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="block band" id="plataforma">
-    <div class="container">
-      <div class="section-head">
-        <span class="kicker">La plataforma</span>
-        <h2>Inteligencia de prospectos con datos oficiales de la ciudad.</h2>
-        <p>Cada día, Alex Solutions descarga todas las licencias activas de Chicago, las cruza con las inspecciones sanitarias y detecta qué restaurantes todavía no tienen licencia de licor.</p>
-      </div>
-      <div class="grid-3">
-        <div class="feature"><div class="ico">📊</div><h3>+50,000 negocios evaluados</h3><p>Cruce automático de licencias por cuenta y ubicación para encontrar a quién le falta la licencia de licor.</p></div>
-        <div class="feature"><div class="ico">🎯</div><h3>Puntaje de oportunidad</h3><p>Cada prospecto recibe 0–100 según comedor, tipo de cocina, patio, antigüedad, inspecciones y zona.</p></div>
-        <div class="feature"><div class="ico">🗺️</div><h3>Segmentos y mapa</h3><p>Filtra por barrio, código postal, ward, tipo de cocina y segmento. Míralo todo en un mapa interactivo.</p></div>
-        <div class="feature"><div class="ico">🤖</div><h3>Asistente con IA</h3><p>Pregunta “¿qué taquerías nuevas en Pilsen no tienen licencia?” y recibe la lista al instante.</p></div>
-        <div class="feature"><div class="ico">📞</div><h3>Pipeline de ventas</h3><p>Marca cada prospecto como contactado, interesado o cliente, agrega notas y genera guiones de llamada.</p></div>
-        <div class="feature"><div class="ico">⬇️</div><h3>Exporta a CSV</h3><p>Descarga cualquier lista filtrada para tu CRM, campañas de correo o rutas de visita.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="como">
-    <div class="container">
-      <div class="section-head">
-        <span class="kicker">Cómo funciona</span>
-        <h2>De datos abiertos a clientes reales.</h2>
-      </div>
-      <div class="gallery">
-        <img src="https://images.unsplash.com/photo-1494522855154-9297ac14b55f?auto=format&fit=crop&w=1400&q=70" alt="Skyline de Chicago" loading="lazy" />
-        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=70" alt="Restaurante con mesas" loading="lazy" />
-        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=700&q=70" alt="Platillo servido en restaurante" loading="lazy" />
-      </div>
-      <div class="grid-3" style="margin-top:28px">
-        <div class="feature"><div class="ico">1</div><h3>Descarga automática</h3><p>Portal de Datos de Chicago: Business Licenses (activas) + Food Inspections, actualizado cada 24 horas.</p></div>
-        <div class="feature"><div class="ico">2</div><h3>Enriquecimiento</h3><p>Clasificamos segmento y cocina, detectamos cadenas e instituciones y medimos la densidad de licor por barrio.</p></div>
-        <div class="feature"><div class="ico">3</div><h3>Acción</h3><p>Alex prioriza los nivel A, llama, visita y convierte. Todo desde un solo panel.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="eventos">
+  <!-- ===== BASSET ===== -->
+  <section class="block band" id="basset">
     <div class="container split">
-      <div class="photo"><img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=1200&q=70" alt="Bartender preparando cócteles en un evento" loading="lazy" /></div>
       <div>
         <div class="section-head" style="margin-bottom:24px">
-          <span class="kicker">Nuevo · Eventos con servicio completo</span>
+          <span class="kicker">Certificado BASSET</span>
+          <h2>Todo el que sirve alcohol en Illinois necesita su BASSET.</h2>
+          <p>Te explicamos cómo sacarlo, qué cubre el curso y cómo servir de forma responsable: revisar identificaciones, detectar señales de intoxicación y saber decir que no.</p>
+        </div>
+        <ul class="feats">
+          <li><div><h3>✅ Paso a paso y checklist</h3><p>Quién lo necesita, dónde tomar el curso y qué guardar en tu negocio.</p></div></li>
+          <li><div><h3>🪪 Revisión de identificaciones</h3><p>La fecha exacta para saber si alguien ya cumplió 21 años, hoy mismo.</p></div></li>
+          <li><div><h3>🧠 Quiz de práctica</h3><p>8 preguntas para que tu equipo llegue preparado.</p></div></li>
+        </ul>
+        <div class="hero-actions" style="margin-top:24px">
+          <a class="btn btn-primary" href="/basset">Abrir la guía BASSET →</a>
+          <a class="btn btn-ghost" href="/expertos?category=Capacitación%20BASSET">Capacitar a mi equipo</a>
+        </div>
+      </div>
+      <div class="photo"><img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=1200&q=70" alt="Bartender sirviendo cócteles" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <!-- ===== Eventos ===== -->
+  <section class="block" id="eventos">
+    <div class="container split">
+      <div class="photo"><img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1200&q=70" alt="Brindis con copas de vino" loading="lazy" /></div>
+      <div>
+        <div class="section-head" style="margin-bottom:24px">
+          <span class="kicker">Bar para eventos</span>
           <h2>Bodas, fiestas y eventos corporativos con un bar que se recuerda.</h2>
           <p>Planificamos el servicio de bebidas de tu evento: paquetes, productos a tu gusto, bartenders, barra, montaje y permisos. Calcula cuánta bebida necesitas y recibe tu propuesta con precio.</p>
         </div>
@@ -111,11 +126,12 @@
     </div>
   </section>
 
+  <!-- ===== Layout ===== -->
   <section class="block band" id="layout">
     <div class="container split">
       <div>
         <div class="section-head" style="margin-bottom:24px">
-          <span class="kicker">Segundo servicio · Alex Solutions, Inc</span>
+          <span class="kicker">Layout de tiendas</span>
           <h2>Ya tienes la licencia. Ahora haz que cada botella se venda sola.</h2>
           <p>Asesoría de layout y merchandising para tiendas de Fine Wine &amp; Spirits y para la barra de tu restaurante: dónde va cada categoría, qué poner a la altura de los ojos y cuánto espacio darle a cada producto según sus ventas.</p>
         </div>
@@ -129,15 +145,49 @@
           <a class="btn btn-ghost" href="/contacto">Hablar con Alex</a>
         </div>
       </div>
-      <div class="photo"><img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1200&q=70" alt="Brindis con copas de vino tinto" loading="lazy" /></div>
+      <div class="photo"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=70" alt="Interior de restaurante con barra" loading="lazy" /></div>
     </div>
   </section>
 
+  <!-- ===== Por qué Alex ===== -->
+  <section class="block" id="plataforma">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Por qué Alex Solutions</span>
+        <h2>Conocemos Chicago a fondo, con datos oficiales de la ciudad.</h2>
+        <p>Cada día revisamos todas las licencias activas de Chicago y las inspecciones sanitarias. Por eso sabemos qué funciona en tu zona antes de empezar tu trámite.</p>
+      </div>
+      <div class="grid-3">
+        <div class="feature"><div class="ico">🧭</div><h3>Te decimos qué licencia te toca</h3><p>Incidental Activity, Package Goods o Tavern: la correcta para tu tipo de negocio y tu ubicación.</p></div>
+        <div class="feature"><div class="ico">📍</div><h3>Conocemos tu barrio</h3><p>Zonificación, moratorias por distrito y cuántos negocios cercanos ya venden alcohol.</p></div>
+        <div class="feature"><div class="ico">🗣️</div><h3>Te hablamos claro</h3><p>En español o inglés, sin letras chiquitas. Un solo contacto de principio a fin.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Ale ===== -->
+  <section class="block ale-band">
+    <div class="container ale-in">
+      <div>
+        <span class="kicker">Asistente virtual · 24/7</span>
+        <h2>¿Dudas? <em>Pregúntale a Ale.</em></h2>
+        <p>Ale conoce todos nuestros servicios y te dice, sin rodeos, qué necesitas y cuál es tu siguiente paso. Si quieres, te conecta con Alex en un minuto.</p>
+      </div>
+      <div class="ale-q">
+        <a href="/ale" data-ale-ask="¿Cómo saco mi licencia de licor?">¿Cómo saco mi licencia de licor?</a>
+        <a href="/ale" data-ale-ask="¿Mis meseros necesitan BASSET?">¿Mis meseros necesitan BASSET?</a>
+        <a href="/ale" data-ale-ask="¿Cuánta bebida necesito para 100 invitados?">¿Cuánta bebida necesito para 100 invitados?</a>
+        <a href="/ale" data-ale-ask="¿Cómo acomodo mi tienda de vinos?">¿Cómo acomodo mi tienda de vinos?</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Cierre ===== -->
   <section class="block">
     <div class="container">
       <div class="cta">
-        <div><h2>¿Listo para encontrar tus próximos clientes?</h2><p>Entra a la plataforma y descubre los restaurantes que te están esperando.</p></div>
-        <a class="btn" href="/login">Entrar a Alex Solutions →</a>
+        <div><h2>Tu diagnóstico es gratis.</h2><p>Cuéntanos de tu negocio y te decimos qué licencia necesitas, cuánto tarda y cuál es el siguiente paso.</p></div>
+        <div class="hero-actions"><a class="btn" href="/contacto">Hablar con Alex →</a><a class="btn btn-ghost cta-ghost" href="/ale" data-ale-open>💬 Pregúntale a Ale</a></div>
       </div>
     </div>
   </section>

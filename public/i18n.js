@@ -40,7 +40,7 @@
     "Alex Solutions, Inc — Licencias de licor para restaurantes en Chicago | Alex Zavala": "Alex Solutions, Inc — Liquor licenses for Chicago restaurants | Alex Zavala",
     "Alex Solutions, Inc · Por Alex Zavala · Chicago": "Alex Solutions, Inc · By Alex Zavala · Chicago",
     "🍸 Chicago · Restaurantes, bares y tiendas de licor": "🍸 Chicago · Restaurants, bars and liquor stores",
-    "Abre tu barra en Chicago": "Open your bar in Chicago", "con confianza.": "with confidence.",
+    "Abre tu barra o tienda en Chicago": "Open your bar or store in Chicago", "con confianza.": "with confidence.",
     "Quiero mi diagnóstico gratis →": "Get my free assessment →", "💬 Pregúntale a Ale": "💬 Ask Ale",
     "✓ Diagnóstico sin costo": "✓ Free assessment", "✓ Español e inglés": "✓ Spanish and English", "✓ De la solicitud a la aprobación": "✓ From application to approval",
     "¿Qué necesitas hoy?": "What do you need today?", "Licencia de licor": "Liquor license", "Tipo correcto, expediente e inspecciones.": "Right license type, paperwork and inspections.",

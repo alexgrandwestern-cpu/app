@@ -575,7 +575,7 @@ function layoutPitch(p) {
     return "Bottle display, coolers and impulse buys at checkout.";
   }
   if (p.segment === "Tienda / Grocery") return "Con Package Goods: plano de tienda, muro de poder, refrigerados al fondo y escalera de precios para vinos y licores.";
-  if (p.segment === "Restaurante con comedor") return "Diseño de barra y contrabarra, carta de bebidas visible y exhibición de botellas premium.";
+  if (p.segment === "Restaurante con comedor") return "Diseño del bar y la contrabarra, carta de bebidas visible y exhibición de botellas premium.";
   if (p.segment === "Café y bebidas") return "Exhibición de vino y cerveza artesanal junto al mostrador y menú de maridajes.";
   return "Exhibición de botellas, refrigeradores y compras de impulso en caja.";
 }
@@ -592,7 +592,7 @@ Mi nombre es Alex Zavala. Ayudo a restaurantes aquí en ${p.area} a obtener su l
 Vi que ${p.name} todavía no tiene licencia para servir alcohol${p.licenses.includes("Outdoor Patio") ? ", y que ya tienen patio exterior — es la combinación perfecta" : ""}.
 Muchos negocios de ${p.cuisine !== "Otra / Sin identificar" ? "cocina " + p.cuisine.toLowerCase() : "comida"} aumentan su ticket promedio al ofrecer cerveza, vino o cocteles.
 Yo me encargo de todo el trámite (${p.recommended}): documentos, zonificación, seguro, BASSET e inspecciones.
-Y con Alex Solutions también le ayudo a acomodar ${p.segment === "Tienda / Grocery" ? "la tienda" : "la barra"} para que las bebidas se vendan solas.
+Y con Alex Solutions también le ayudo a acomodar ${p.segment === "Tienda / Grocery" ? "la tienda" : "el bar"} para que las bebidas se vendan solas.
 ¿Le parece si paso esta semana 15 minutos para hacerle un diagnóstico gratis?`;
 }
 async function openProspect(id) {

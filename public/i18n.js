@@ -252,7 +252,7 @@
     "Coñac / Brandy": "Cognac / Brandy", "Licor": "Liqueur", "Cerveza": "Beer", "Sidra": "Cider", "Sidra / Seltzer / RTD": "Cider / Seltzer / RTD", "Cóctel / RTD": "Cocktail / RTD",
 
     // ---------- Marketplace público ----------
-    "Expertos en licencias de licor — Alex Solutions": "Liquor license experts — Alex Solutions", "Encuentra al experto ideal para tu licencia": "Find the right expert for your license",
+    "Expertos en licencias de licor — Alex Solutions": "Liquor license experts — Alex Solutions", "Encuentra al experto ideal para tu licencia": "Find the right expert for your license", "Encuentra al experto ideal": "Find the right expert", "para tu licencia.": "for your license.", "Marketplace de expertos · Chicago": "Expert marketplace · Chicago",
     "Gestores verificados en licencias de licor, layout, BASSET y permisos en Chicago. Compara, reserva y califica.": "Verified liquor license, layout, BASSET and permit specialists in Chicago. Compare, book and review.",
     "Qué necesitas": "What you need", "Cualquier servicio": "Any service", "Dónde": "Where", "Barrio o zona (ej. Pilsen)": "Neighborhood or area (e.g. Pilsen)", "Nombre o palabra clave": "Name or keyword",
     "¿Eres gestor o consultor?": "Are you a consultant?", "Publica tus servicios, recibe reservas de restaurantes y tiendas de Chicago y crece con reseñas verificadas.": "List your services, get bookings from Chicago restaurants and stores, and grow with verified reviews.",

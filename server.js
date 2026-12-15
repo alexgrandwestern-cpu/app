@@ -12,6 +12,7 @@ import { distributorsRouter } from "./lib/distributors.js";
 import { tradeRouter, syncTrade } from "./lib/trade.js";
 import { exportAll, list as dbList, put as dbPut } from "./lib/db.js";
 import { eventsRouter } from "./lib/events.js";
+import { notify } from "./lib/notify.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
@@ -303,7 +304,9 @@ app.post("/api/ale/interesado", async (req, res) => {
   const b = req.body || {}, s = (v, n) => String(v ?? "").trim().slice(0, n);
   const contacto = s(b.contacto, 120);
   if (!s(b.nombre, 80) || !(/@/.test(contacto) || contacto.replace(/\D/g, "").length >= 7)) return res.status(400).json({ error: "Escribe tu nombre y un teléfono o correo válido." });
-  await dbPut("leads", { id: crypto.randomUUID(), createdAt: new Date().toISOString(), status: "nuevo", source: "Formulario de Ale", nombre: s(b.nombre, 80), contacto, servicio: s(b.servicio, 30) || "otro", negocio: s(b.negocio, 120), detalle: s(b.detalle, 600), pagina: s(b.page, 80), idioma: b.lang === "en" ? "en" : "es" });
+  const lead = { id: crypto.randomUUID(), createdAt: new Date().toISOString(), status: "nuevo", source: "Formulario de Ale", nombre: s(b.nombre, 80), contacto, servicio: s(b.servicio, 30) || "otro", negocio: s(b.negocio, 120), detalle: s(b.detalle, 600), pagina: s(b.page, 80), idioma: b.lang === "en" ? "en" : "es" };
+  await dbPut("leads", lead);
+  notify(`Nuevo cliente de Ale: ${lead.nombre}`, [["Nombre", lead.nombre], ["Contacto", lead.contacto], ["Servicio", lead.servicio], ["Negocio", lead.negocio], ["Detalle", lead.detalle], ["Página", lead.pagina], ["Idioma", lead.idioma]], { replyTo: /@/.test(contacto) ? contacto : "" });
   res.json({ ok: true });
 });
 app.use("/api", api);

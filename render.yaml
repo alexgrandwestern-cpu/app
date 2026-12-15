@@ -20,6 +20,10 @@ services:
         generateValue: true
       - key: ANTHROPIC_API_KEY
         sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: NOTIFY_EMAIL
+        sync: false
       - key: NODE_EXTRA_CA_CERTS
         value: certs/entrust-ov-tls-issuing-rsa-ca2.pem
       - key: REFRESH_HOURS

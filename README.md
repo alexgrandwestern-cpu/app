@@ -48,6 +48,9 @@ node --env-file=.env server.js
 | `ADMIN_USER` | No (por defecto `alex`) | Usuario del panel |
 | `ADMIN_PASSWORD` | **Sí** | Contraseña del panel. Sin ella el acceso queda bloqueado |
 | `SESSION_SECRET` | **Sí** | Secreto largo y aleatorio para firmar la sesión |
+| `RESEND_API_KEY` | No | Clave de [Resend](https://resend.com) para recibir un correo por cada solicitud nueva (Ale, eventos, reservas, expertos). Sin ella no se envían avisos |
+| `NOTIFY_EMAIL` | No | Correo(s) que reciben los avisos, separados por coma. Si falta se usa `CONTACT_EMAIL` |
+| `NOTIFY_FROM` | No | Remitente verificado en Resend (por defecto `onboarding@resend.dev`, que solo entrega al correo de tu cuenta de Resend) |
 | `DATABASE_URL` | Recomendada | Postgres para marketplace, directorio, catálogo y radar |
 | `ANTHROPIC_API_KEY` | No | Activa el Copiloto con IA y la investigación de distribuidores |
 | `NODE_EXTRA_CA_CERTS` | Sí en producción | `certs/entrust-ov-tls-issuing-rsa-ca2.pem` |

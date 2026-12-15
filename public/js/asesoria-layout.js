@@ -36,6 +36,26 @@
     9:{t:'Caja y compras de impulso', why:'Mientras esperan, los clientes agregan productos pequeños y baratos. Es la última oportunidad de subir el ticket.', what:['Miniaturas, chocolates, sacacorchos, bolsas de regalo','Vino de la semana a precio especial','Tarjetas de regalo y programa de lealtad'], err:'Dejar la caja vacía o llena de papeles: es espacio de venta perdido.'},
     10:{t:'Cata, experiencia y regalos', why:'Probar un vino aumenta mucho la probabilidad de compra y crea clientes fieles. Los regalos aumentan el ticket promedio.', what:['Mesa de degustación (si la ley local lo permite)','Estuches, cajas de regalo y kits armados','Calendario de catas y eventos visible'], err:'Una zona de cata sin personal ni producto disponible para comprar al lado.'}
   };
+  // Si una foto no existe, se quita su contenedor (nunca se ve una imagen rota).
+  function hideIfMissing(img, box){
+    const gone = () => box.remove();
+    img.addEventListener('error', gone);
+    if (img.complete && img.naturalWidth === 0 && img.currentSrc) gone();
+  }
+  document.querySelectorAll('.shop img').forEach(img => hideIfMissing(img, img.closest('.shop')));
+  // Foto de ejemplo para cada zona (imágenes ilustrativas en /img/tienda/).
+  const PHOTO = {
+    1:{f:'vista-general', alt:'Entrada despejada con vista a toda la tienda'},
+    2:{f:'muro-de-poder', alt:'Muro de poder con novedades y vinos de temporada a la altura de los ojos'},
+    3:{f:'vinos-por-pais', alt:'Pasillo de vinos organizado por país con letreros claros'},
+    4:{f:'sala-vinos-finos', alt:'Sala de vinos finos con botellas acostadas y luz cálida'},
+    5:{f:'refrigerados', alt:'Pared de refrigeradores al fondo con cerveza, seltzers y espumosos'},
+    6:{f:'destilados-premium', alt:'Destilados por categoría junto a la vitrina premium cerrada'},
+    7:{f:'vista-general', alt:'Góndolas centrales bajas con exhibición en la cabecera'},
+    8:{f:'destilados-premium', alt:'Vitrina premium iluminada con whiskies, cognac y tequilas añejos'},
+    9:{f:'caja-impulso', alt:'Caja con miniaturas, chocolates y accesorios al alcance'},
+    10:{f:'sala-vinos-finos', alt:'Mesa de degustación dentro de la sala de vinos finos'},
+  };
   const legend = $('#legend');
   Object.keys(Z).forEach(k => {
     const b = document.createElement('button'); b.textContent = k + ' · ' + Z[k].t.split(' (')[0].split(',')[0];
@@ -45,10 +65,12 @@
     const z = Z[k];
     document.querySelectorAll('.zone').forEach(g => g.classList.toggle('active', g.dataset.z === String(k)));
     legend.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.z === String(k)));
-    $('#zonePanel').innerHTML = `<h3><span class="n">${k}</span>${z.t}</h3>
+    const ph = PHOTO[k];
+    $('#zonePanel').innerHTML = `${ph ? `<figure class="zone-photo"><img src="/img/tienda/${ph.f}.jpg" alt="${ph.alt}" loading="lazy" width="1600" height="900"></figure>` : ''}<h3><span class="n">${k}</span>${z.t}</h3>
       <dl><dt>Por qué</dt><dd>${z.why}</dd>
       <dt>Qué colocar</dt><dd><ul>${z.what.map(w=>`<li>${w}</li>`).join('')}</ul></dd></dl>
       <div class="err"><b>Error común:</b> ${z.err}</div>`;
+    const zi = $('#zonePanel .zone-photo img'); if (zi) hideIfMissing(zi, zi.parentNode);
   }
   document.querySelectorAll('.zone').forEach(g => {
     g.addEventListener('click', () => showZone(g.dataset.z));
